@@ -1,0 +1,166 @@
+/* STYLE FORMULA: flat vector cartoon with bold clean shapes and soft drop shadows; rounded
+   chunky tiles with thick friendly outlines and bouncy rounded corners; bright candy-colored
+   background of soft sky-blue and sunny-yellow panels, energy tiles in crisp white with playful
+   pastel seams, three vivid signal colors — juicy tangerine-orange, sparkling turquoise-blue,
+   zesty lime-green — each glowing brightly against light tiles for instant clarity; cheerful
+   daytime arcade mood, bright even lighting, no murky shadows; high contrast between colorful
+   lit paths and pale unlit tiles so the correct connection is always obvious at a glance, clean
+   readable silhouettes, consistent flat frontal perspective across all assets. */
+:root{
+  --bg-a: #FFE8A3;
+  --bg-b: #8FE3F7;
+  --panel: #FFFFFF;
+  --panel-2: #FFF7E4;
+  --line: #FFD066;
+  --text: #3A2E55;
+  --text-dim: #8577A3;
+  --orange: #FF7A33;
+  --orange-glow: rgba(255,122,51,.55);
+  --orange-dark: #D85A17;
+  --cyan: #12C2E6;
+  --cyan-glow: rgba(18,194,230,.55);
+  --cyan-dark: #0E93AD;
+  --green: #33D67A;
+  --green-glow: rgba(51,214,122,.55);
+  --green-dark: #22A85C;
+  --accent: #FFC93C;
+  --accent-dark: #E6A600;
+  --pink: #FF6FA5;
+  --danger: #FF4D6D;
+  --danger-dark: #D93251;
+  --radius: 20px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 100%)}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.hidden{display:none !important}
+.screen.hidden{display:none}
+#screen-game{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+#screen-game.hidden{display:none}
+
+/* playful floating blobs behind the home screen — purely decorative, never over interactive area */
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:0;pointer-events:none}
+.blob-1{width:160px;height:160px;background:var(--pink);top:8%;left:8%}
+.blob-2{width:120px;height:120px;background:var(--green);bottom:12%;right:10%}
+.blob-3{width:90px;height:90px;background:var(--cyan);top:14%;right:16%}
+
+/* ---------- Cards / menus ---------- */
+.menu-card{max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:16px;
+  align-items:center;position:relative;z-index:1;background:var(--panel);border:3px solid var(--line);
+  border-radius:28px;padding:30px 26px;box-shadow:0 14px 0 -4px rgba(58,46,85,.12), 0 18px 30px -10px rgba(58,46,85,.25)}
+.levels-card{max-width:480px}
+
+.logo{font-size:42px;letter-spacing:1px;margin:0;font-weight:900;color:var(--orange);
+  text-shadow:2px 3px 0 var(--accent)}
+.logo span{color:var(--cyan)}
+.tagline{color:var(--text-dim);margin:0;font-size:14px;line-height:1.5;font-weight:600}
+.section-title{margin:0;color:var(--text);font-size:22px;font-weight:800}
+.menu-buttons{display:flex;flex-direction:column;gap:12px;width:100%}
+
+.btn{appearance:none;border:none;color:#fff;padding:15px 20px;border-radius:16px;font-size:16px;
+  font-weight:800;cursor:pointer;transition:transform .08s ease, box-shadow .08s ease;
+  display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.btn small{font-size:11px;font-weight:700;opacity:.85;text-transform:none}
+.btn-primary{background:var(--orange);box-shadow:0 6px 0 var(--orange-dark)}
+.btn-secondary{background:var(--cyan);box-shadow:0 6px 0 var(--cyan-dark)}
+.btn-danger{background:var(--danger);box-shadow:0 6px 0 var(--danger-dark)}
+.btn-big{font-size:20px;padding:18px 24px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn-ghost{background:transparent;color:var(--text-dim);box-shadow:none;font-weight:700}
+.btn-ghost:active{transform:none;box-shadow:none;opacity:.6}
+.btn-small{padding:9px 16px;font-size:13px}
+
+/* ---------- Level select ---------- */
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;max-height:52vh;
+  overflow-y:auto;padding:4px}
+.level-cell{aspect-ratio:1;border-radius:14px;border:none;display:flex;align-items:center;
+  justify-content:center;font-size:17px;font-weight:800;color:#fff;background:var(--green);
+  box-shadow:0 4px 0 var(--green-dark);cursor:pointer}
+.level-cell:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dark)}
+.level-cell.locked{background:#E4DEF2;color:#B4AAD1;box-shadow:0 4px 0 #C9BFE0;cursor:not-allowed}
+.level-cell.current{background:var(--accent);box-shadow:0 4px 0 var(--accent-dark);color:#4A3400}
+
+/* ---------- Settings ---------- */
+.settings-list{width:100%;display:flex;flex-direction:column;gap:10px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;background:var(--panel-2);
+  border-radius:14px;padding:12px 16px;font-weight:700;color:var(--text)}
+.toggle-btn{appearance:none;border:none;background:var(--green);color:#fff;font-weight:800;
+  padding:7px 16px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--green-dark);font-size:13px}
+.toggle-btn.off{background:#C9BFE0;box-shadow:0 3px 0 #A79BC7;color:#5A4E7A}
+.toggle-btn:active{transform:translateY(2px);box-shadow:none}
+
+/* ---------- How to play ---------- */
+.howto-card{max-width:520px;width:100%;background:var(--panel);border:3px solid var(--line);
+  border-radius:var(--radius);padding:24px;max-height:88vh;overflow:auto;
+  box-shadow:0 14px 0 -4px rgba(58,46,85,.12), 0 18px 30px -10px rgba(58,46,85,.25)}
+.howto-card h2{margin:0 0 14px;color:var(--cyan-dark)}
+.howto-list{margin:0 0 18px;padding-left:20px;color:var(--text);line-height:1.7;font-size:14px}
+.howto-controls{display:grid;gap:10px;margin-bottom:18px}
+.howto-controls h3{margin:0 0 4px;font-size:13px;color:var(--green-dark);text-transform:uppercase;letter-spacing:.5px}
+.howto-controls p{margin:0;color:var(--text-dim);font-size:14px;line-height:1.5}
+
+/* ---------- Game HUD ---------- */
+.hud-top{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--panel);
+  border-bottom:3px solid var(--line);flex-wrap:wrap}
+.hud-info{display:flex;flex-direction:column;line-height:1.1;min-width:44px}
+.hud-label{font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+.hud-value{font-size:16px;font-weight:800;color:var(--text)}
+#hud-timer{color:var(--orange)}
+.icon-btn{appearance:none;border:none;background:var(--panel-2);color:var(--text);
+  width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;margin-left:auto;position:relative;box-shadow:0 3px 0 var(--line)}
+.icon-btn:active{transform:translateY(2px);box-shadow:none}
+.icon-btn:last-child{margin-left:0}
+.icon-badge{position:absolute;top:-6px;right:-6px;font-size:10px;background:var(--pink);color:#fff;
+  border-radius:8px;min-width:16px;padding:1px 4px;font-weight:800}
+
+.board-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:10px}
+#board{display:block;touch-action:none;border-radius:10px}
+
+.hud-bottom{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:var(--panel);border-top:3px solid var(--line)}
+.power-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:var(--panel-2);border:none;border-radius:14px;padding:9px 4px;
+  color:var(--text);cursor:pointer;position:relative;box-shadow:0 3px 0 var(--line)}
+.power-btn:active{transform:translateY(2px);box-shadow:none}
+.power-btn:disabled{opacity:.4;cursor:default}
+.power-icon{width:20px;height:20px;display:block}
+.power-label{font-size:10px;font-weight:700}
+.power-count{position:absolute;top:2px;right:6px;font-size:10px;background:var(--orange);color:#fff;
+  border-radius:8px;min-width:16px;padding:1px 4px;font-weight:800}
+
+/* simple glyph icons via CSS shapes/pseudo, kept flat + consistent line weight */
+.power-icon[data-icon="eye"]::before{content:"";display:block;width:18px;height:11px;margin:4px auto 0;
+  border:2px solid currentColor;border-radius:50%;position:relative}
+.power-icon[data-icon="eye"]::after{content:"";position:absolute;width:5px;height:5px;background:currentColor;
+  border-radius:50%;left:50%;top:50%;transform:translate(-50%,-58%)}
+.power-icon[data-icon="wrench"]::before{content:"\1F527";font-size:18px;line-height:1}
+.power-icon[data-icon="bolt"]::before{content:"\26A1";font-size:18px;line-height:1}
+
+/* ---------- Win / time-up overlay ---------- */
+.win-card{max-width:380px;width:100%;background:var(--panel);border:3px solid var(--line);
+  border-radius:var(--radius);padding:26px;text-align:center;
+  box-shadow:0 14px 0 -4px rgba(58,46,85,.12), 0 18px 30px -10px rgba(58,46,85,.25)}
+.win-card h2{margin:0 0 16px;color:var(--green-dark)}
+.win-stats{display:flex;justify-content:space-around;margin-bottom:14px}
+.win-stats div{display:flex;flex-direction:column;gap:2px}
+.win-stats span{font-size:11px;color:var(--text-dim);text-transform:uppercase;font-weight:700}
+.win-stats strong{font-size:20px;color:var(--text)}
+.win-best{font-size:13px;color:var(--accent-dark);margin-bottom:14px;font-weight:700}
+.win-best.hidden{display:none}
+
+#dev{position:fixed;top:4px;left:4px;color:#0f0;font:12px monospace;display:none;z-index:99;
+  pointer-events:none;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px}
+
+@media (max-width:520px){
+  .hud-top{gap:8px;padding:8px 10px}
+  .hud-value{font-size:14px}
+  .power-label{display:none}
+  .level-grid{grid-template-columns:repeat(4,1fr)}
+}

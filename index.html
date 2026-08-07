@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen Loop — Enerji Bulmacası</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Home / splash screen -->
+    <section id="screen-home" class="screen">
+      <div class="menu-card">
+        <h1 class="logo">LUMEN <span>LOOP</span></h1>
+        <p class="tagline" data-str="home.tagline"></p>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="menu-buttons">
+          <button class="btn btn-primary btn-big" data-action="open-modes" data-str="home.play"></button>
+          <button class="btn btn-secondary" data-action="open-settings" data-str="home.settings"></button>
+          <button class="btn btn-ghost btn-small" data-action="open-howto" data-str="home.howto"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode select screen -->
+    <section id="screen-menu" class="screen hidden">
+      <div class="menu-card">
+        <h2 class="section-title" data-str="menu.title"></h2>
+        <div class="menu-buttons">
+          <button class="btn btn-primary" data-action="open-levels">
+            <span data-str="menu.classic"></span>
+            <small data-str="menu.classicSub"></small>
+          </button>
+          <button class="btn btn-secondary" data-action="start-daily" data-str="menu.daily"></button>
+          <button class="btn btn-secondary" data-action="start-timeattack" data-str="menu.timeattack"></button>
+        </div>
+        <button class="btn btn-ghost btn-small" data-action="back-home" data-str="menu.back"></button>
+      </div>
+    </section>
+
+    <!-- Level select screen -->
+    <section id="screen-levels" class="screen hidden">
+      <div class="menu-card levels-card">
+        <h2 class="section-title" data-str="levels.title"></h2>
+        <div id="level-grid" class="level-grid"></div>
+        <button class="btn btn-ghost btn-small" data-action="back-menu" data-str="levels.back"></button>
+      </div>
+    </section>
+
+    <!-- Settings screen -->
+    <section id="screen-settings" class="screen hidden">
+      <div class="menu-card">
+        <h2 class="section-title" data-str="settings.title"></h2>
+        <div class="settings-list">
+          <div class="settings-row">
+            <span data-str="settings.sound"></span>
+            <button class="toggle-btn" data-action="toggle-sound" id="toggle-sound">Açık</button>
+          </div>
+          <div class="settings-row">
+            <span data-str="settings.music"></span>
+            <button class="toggle-btn" data-action="toggle-music" id="toggle-music">Kapalı</button>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-small" data-action="reset-progress" data-str="settings.resetProgress"></button>
+        <button class="btn btn-ghost btn-small" data-action="back-home" data-str="settings.back"></button>
+      </div>
+    </section>
+
+    <!-- How to play overlay -->
+    <section id="screen-howto" class="screen hidden">
+      <div class="howto-card">
+        <h2 data-str="howto.title"></h2>
+        <ul class="howto-list">
+          <li data-str="howto.l1"></li>
+          <li data-str="howto.l2"></li>
+          <li data-str="howto.l3"></li>
+          <li data-str="howto.l4"></li>
+        </ul>
+        <div class="howto-controls">
+          <div>
+            <h3 data-str="howto.pcTitle"></h3>
+            <p data-str="howto.pc"></p>
+          </div>
+          <div>
+            <h3 data-str="howto.mobileTitle"></h3>
+            <p data-str="howto.mobile"></p>
+          </div>
+          <div>
+            <h3 data-str="howto.padTitle"></h3>
+            <p data-str="howto.pad"></p>
+          </div>
+        </div>
+        <button class="btn btn-primary" data-action="close-howto" data-str="howto.close"></button>
+      </div>
+    </section>
+
+    <!-- Game screen -->
+    <section id="screen-game" class="screen hidden">
+      <header class="hud-top">
+        <button class="icon-btn" data-action="quit" title="Menü" aria-label="Menü">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="hud-info">
+          <span class="hud-label" data-str="hud.mode"></span>
+          <span id="hud-mode-value" class="hud-value"></span>
+        </div>
+        <div class="hud-info">
+          <span class="hud-label" data-str="hud.moves"></span>
+          <span id="hud-moves" class="hud-value">0</span>
+        </div>
+        <div class="hud-info">
+          <span class="hud-label" data-str="hud.score"></span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div id="hud-timer-wrap" class="hud-info hidden">
+          <span class="hud-label" data-str="hud.time"></span>
+          <span id="hud-timer" class="hud-value">60</span>
+        </div>
+        <button class="icon-btn" data-action="refresh-puzzle" title="Yenile" aria-label="Yenile">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4v6h6M20 20v-6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 15a8 8 0 0 0 13.9 2.4M18.5 9A8 8 0 0 0 4.6 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="icon-badge" id="count-refresh">0</span>
+        </button>
+      </header>
+
+      <main class="board-wrap">
+        <canvas id="board"></canvas>
+      </main>
+
+      <footer class="hud-bottom">
+        <button class="power-btn" data-action="power-preview" data-power="preview">
+          <span class="power-icon" data-icon="eye"></span>
+          <span class="power-label" data-str="power.preview"></span>
+          <span class="power-count" id="count-preview">0</span>
+        </button>
+        <button class="power-btn" data-action="power-autofix" data-power="autofix">
+          <span class="power-icon" data-icon="wrench"></span>
+          <span class="power-label" data-str="power.autofix"></span>
+          <span class="power-count" id="count-autofix">0</span>
+        </button>
+        <button class="power-btn" data-action="power-source" data-power="source">
+          <span class="power-icon" data-icon="bolt"></span>
+          <span class="power-label" data-str="power.source"></span>
+          <span class="power-count" id="count-source">0</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- Win overlay -->
+    <section id="screen-win" class="screen hidden">
+      <div class="win-card">
+        <h2 data-str="win.title"></h2>
+        <div class="win-stats">
+          <div><span data-str="win.moves"></span><strong id="win-moves">0</strong></div>
+          <div><span data-str="win.sync"></span><strong id="win-sync">0</strong></div>
+          <div><span data-str="win.score"></span><strong id="win-score">0</strong></div>
+        </div>
+        <div id="win-best" class="win-best hidden"></div>
+        <div class="menu-buttons">
+          <button class="btn btn-primary" data-action="next-puzzle" data-str="win.next"></button>
+          <button class="btn btn-ghost" data-action="quit" data-str="win.menu"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Time Attack game-over overlay -->
+    <section id="screen-timeup" class="screen hidden">
+      <div class="win-card">
+        <h2 data-str="timeup.title"></h2>
+        <div class="win-stats">
+          <div><span data-str="timeup.solved"></span><strong id="timeup-solved">0</strong></div>
+          <div><span data-str="win.score"></span><strong id="timeup-score">0</strong></div>
+        </div>
+        <div id="timeup-best" class="win-best hidden"></div>
+        <div class="menu-buttons">
+          <button class="btn btn-primary" data-action="start-timeattack" data-str="timeup.retry"></button>
+          <button class="btn btn-ghost" data-action="quit" data-str="win.menu"></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="dev"></div>
+  </div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

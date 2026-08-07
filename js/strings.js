@@ -1,0 +1,71 @@
+// All player-visible text lives here — switching language is a data change, not a code change.
+export const STR = {
+  "home.tagline": "Işınları döndür, enerjini doğru renkte parlat!",
+  "home.play": "Başla",
+  "home.settings": "Ayarlar",
+  "home.howto": "Nasıl Oynanır?",
+
+  "menu.title": "Bir Mod Seç",
+  "menu.classic": "Klasik Mod",
+  "menu.classicSub": "50 seviye",
+  "menu.daily": "Günlük Meydan Okuma",
+  "menu.timeattack": "Zamana Karşı",
+  "menu.back": "Geri",
+
+  "levels.title": "Seviyeler",
+  "levels.locked": "Bu seviyenin kilidini açmak için önceki seviyeyi tamamla.",
+  "levels.back": "Geri",
+
+  "settings.title": "Ayarlar",
+  "settings.sound": "Ses Efektleri",
+  "settings.music": "Ortam Müziği",
+  "settings.on": "Açık",
+  "settings.off": "Kapalı",
+  "settings.resetProgress": "İlerlemeyi Sıfırla",
+  "settings.resetConfirm": "Tüm seviye ilerlemen ve rekorların silinecek. Emin misin?",
+  "settings.back": "Geri",
+
+  "howto.title": "Nasıl Oynanır?",
+  "howto.l1": "Işınlar, ızgaranın kenarındaki kaynaklardan çıkıp aynı renkteki ampullere ulaşmalıdır.",
+  "howto.l2": "Bir karoya dokunduğunda o karo 90 derece döner; devreyi tamamlamak için doğru yönü bul.",
+  "howto.l3": "Yanlış renkte bir ampule bağlanan hat oyunu bitirmez — düzeltmeye devam edebilirsin.",
+  "howto.l4": "Aynı hamlede birden fazla ampul yanarsa senkron bonus kazanırsın!",
+  "howto.pcTitle": "PC Kontrolleri",
+  "howto.pc": "Sol tık: saat yönünde döndür · Sağ tık: ters döndür · Ok tuşları: imleci taşı · Boşluk: sıfırla",
+  "howto.mobileTitle": "Mobil Kontrolleri",
+  "howto.mobile": "Tek dokunuş: saat yönünde döndür · Çift dokunuş: ters döndür",
+  "howto.padTitle": "Gamepad",
+  "howto.pad": "Yön tuşları: imleci taşı · A: saat yönünde döndür · B: ters döndür · Start: sıfırla",
+  "howto.close": "Anladım",
+
+  "hud.mode": "Mod",
+  "hud.moves": "Hamle",
+  "hud.score": "Puan",
+  "hud.time": "Süre",
+
+  "mode.classic": "Klasik",
+  "mode.daily": "Günlük",
+  "mode.timeattack": "Zamana Karşı",
+
+  "power.preview": "Önizleme",
+  "power.autofix": "Oto-Düzelt",
+  "power.source": "Ekstra Kaynak",
+  "power.refresh": "Yenile",
+
+  "win.title": "Devre Tamamlandı!",
+  "win.moves": "Hamle",
+  "win.sync": "Senkron Bonus",
+  "win.score": "Puan",
+  "win.next": "Sonraki Seviye",
+  "win.menu": "Ana Menü",
+
+  "timeup.title": "Süre Doldu!",
+  "timeup.solved": "Çözülen Bulmaca",
+  "timeup.retry": "Tekrar Dene",
+
+  "toast.noCharge": "Bu güçlendirmenin şarjı kalmadı.",
+  "toast.noRefresh": "Yenileme hakkın kalmadı.",
+  "toast.refreshed": "Yeni bir bulmaca üretildi!",
+  "toast.progressReset": "İlerleme sıfırlandı.",
+  "best.local": "Bu cihazdaki en iyi skor: ",
+};
